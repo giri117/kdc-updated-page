@@ -1,0 +1,570 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Serif+Telugu:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@400;500;600&display=swap');
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-display: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-ui: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-primary: #D4AF37;
+  --color-primary-light: #E8C766;
+  --color-on-surface: #F7F1E5;
+  --color-surface: #11100E;
+  --color-surface-card: #1C1915;
+}
+
+html, body {
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  background-color: #11100E;
+  color: #F7F1E5;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Body descriptions & inputs: Poppins Regular 400 */
+p, li, input, textarea, .font-body, .font-sans {
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+}
+
+/* Section headings: Cormorant Garamond Semibold 600 */
+h2, h3, h4, h5, h6, .font-serif, .font-heading, .font-section-heading {
+  font-family: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", Times, serif !important;
+  font-weight: 600 !important;
+}
+
+/* Business name & Hero heading: Playfair Display Bold 700 */
+h1, .font-display-lg, .font-brand-name, .font-headline-sm {
+  font-family: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif !important;
+  font-weight: 700 !important;
+}
+
+.font-display-lg {
+  text-wrap: balance;
+}
+
+/* Highlighted heading: Playfair Display Bold Italic 700 */
+.font-highlighted-heading,
+h1 span.italic,
+h1 em,
+h2 em,
+h2 span.italic {
+  font-family: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif !important;
+  font-weight: 700 !important;
+  font-style: italic !important;
+}
+
+/* Sacred Ethos Shloka Typography */
+.font-shloka-sanskrit {
+  font-family: "Noto Serif Devanagari", Georgia, serif !important;
+  font-weight: 600 !important;
+}
+
+.font-shloka-telugu {
+  font-family: "Noto Serif Telugu", Georgia, serif !important;
+  font-weight: 600 !important;
+}
+
+.font-shloka-translit {
+  font-family: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+}
+
+.font-shloka-tamil {
+  font-family: "Noto Sans Tamil", Georgia, serif !important;
+  font-weight: 600 !important;
+}
+
+.font-shloka-malayalam {
+  font-family: "Noto Sans Malayalam", Georgia, serif !important;
+  font-weight: 600 !important;
+}
+
+.font-shloka-kannada {
+  font-family: "Noto Sans Kannada", Georgia, serif !important;
+  font-weight: 600 !important;
+}
+
+/* Small labels: Montserrat Semibold 600 */
+label, .font-small-label {
+  font-family: "Montserrat", system-ui, -apple-system, sans-serif !important;
+  font-weight: 600 !important;
+}
+
+/* Navigation links & nav controls: Montserrat Medium 500 */
+.font-nav, header nav ul button, header nav ul a {
+  font-family: "Montserrat", system-ui, -apple-system, sans-serif !important;
+  font-weight: 500 !important;
+}
+
+/* Buttons & primary action links: Montserrat Bold 700 */
+button {
+  font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+  font-weight: 700;
+}
+
+.font-btn {
+  font-family: "Montserrat", system-ui, -apple-system, sans-serif !important;
+  font-weight: 700 !important;
+}
+
+select, option {
+  font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+}
+
+.text-display-lg {
+  font-size: clamp(2.15rem, 5vw, 3.5rem);
+  line-height: 1.12;
+}
+
+.text-headline-sm {
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  line-height: 1.25;
+}
+
+.text-on-surface {
+  color: #F7F1E5;
+}
+
+.text-primary {
+  color: #E5C158;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="button"]:not(:disabled),
+  input[type="date"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"][aria-disabled="true"],
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+
+  button:focus,
+  button:focus-visible,
+  a:focus,
+  a:focus-visible,
+  [role="button"]:focus,
+  [role="button"]:focus-visible {
+    outline: none;
+  }
+}
+
+/* Override browser UA shadow-DOM cursor on native date input & calendar icon */
+input[type="date"]:not(:disabled),
+input[type="date"]:not(:disabled)::-webkit-calendar-picker-indicator,
+input[type="date"]:not(:disabled)::-webkit-datetime-edit,
+input[type="date"]:not(:disabled)::-webkit-datetime-edit-fields-wrapper,
+input[type="date"]:not(:disabled)::-webkit-datetime-edit-month-field,
+input[type="date"]:not(:disabled)::-webkit-datetime-edit-day-field,
+input[type="date"]:not(:disabled)::-webkit-datetime-edit-year-field,
+input[type="date"]:not(:disabled)::-webkit-datetime-edit-text {
+  cursor: pointer;
+}
+
+input[type="date"]:not(:disabled)::-webkit-calendar-picker-indicator {
+  opacity: 0.85;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+input[type="date"]:not(:disabled)::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+/* Custom subtle Obsidian & Gold scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #11100E;
+}
+::-webkit-scrollbar-thumb {
+  background: #3D3324;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.35), 0 0 0 0 rgba(229, 193, 88, 0.55);
+  }
+  50% {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 30px -5px rgba(212, 175, 55, 0.5), 0 0 0 8px rgba(229, 193, 88, 0);
+  }
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1%, -1%, 0);
+  }
+}
+
+@keyframes orbDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(-18px, 14px, 0) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes goldShimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  45%, 100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+@keyframes planeGlide {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(3px, -3px, 0) rotate(3deg);
+  }
+}
+
+@keyframes haloBreath {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(212, 175, 55, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 26px rgba(229, 193, 88, 0.38);
+  }
+}
+
+@keyframes carouselProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-live-quote {
+  animation: gentleFloat 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-hero-fade-1 {
+  animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
+}
+.animate-hero-fade-2 {
+  animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+.animate-hero-fade-3 {
+  animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+.animate-hero-fade-4 {
+  animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
+}
+.animate-hero-fade-5 {
+  animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.44s both;
+}
+.animate-hero-card {
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-orb-drift {
+  animation: orbDrift 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-plane-glide {
+  animation: planeGlide 3.2s ease-in-out infinite;
+}
+
+.animate-halo-breath {
+  animation: haloBreath 3.5s ease-in-out infinite;
+}
+
+.btn-gold-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.38),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  animation: goldShimmerSweep 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.animate-carousel-progress {
+  transform-origin: left center;
+  animation: carouselProgress 5.5s linear forwards;
+}
+
+@keyframes logoRaysRotate {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  to {
+    transform: rotate(360deg) scale(1.06);
+  }
+}
+
+.logo-rays-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-rays-burst {
+  position: absolute;
+  inset: -14px;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.72);
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(247, 223, 148, 0.55) 0deg 9deg,
+    transparent 9deg 24deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 34%, rgba(0, 0, 0, 0.95) 48%, transparent 74%);
+  mask-image: radial-gradient(circle, transparent 34%, rgba(0, 0, 0, 0.95) 48%, transparent 74%);
+  filter: blur(0.4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 0;
+}
+
+.logo-rays-ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: 16px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(229, 193, 88, 0.42) 0%, rgba(212, 175, 55, 0.14) 55%, transparent 75%);
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.logo-rays-wrap:hover .logo-rays-burst,
+.group:hover .logo-rays-wrap .logo-rays-burst {
+  opacity: 1;
+  transform: scale(1);
+  animation: logoRaysRotate 8s linear infinite;
+}
+
+.logo-rays-wrap:hover .logo-rays-ring,
+.group:hover .logo-rays-wrap .logo-rays-ring {
+  opacity: 1;
+}
+
+/* Vegetable-into-Vessel Cooking Animation (4.2s relaxed cycle) */
+@keyframes kdcVegDrop1 {
+  0%, 4%   { opacity: 0; transform: translate(34px, 46px) rotate(-35deg) scale(0.85); }
+  10%      { opacity: 1; transform: translate(48px, 32px) rotate(12deg) scale(1); }
+  22%      { opacity: 1; transform: translate(74px, 98px) rotate(145deg) scale(0.95); }
+  28%, 100%{ opacity: 0; transform: translate(78px, 108px) rotate(190deg) scale(0.45); }
+}
+
+@keyframes kdcVegDrop2 {
+  0%, 13%  { opacity: 0; transform: translate(148px, 50px) rotate(40deg) scale(0.85); }
+  20%      { opacity: 1; transform: translate(130px, 36px) rotate(-18deg) scale(1); }
+  32%      { opacity: 1; transform: translate(102px, 99px) rotate(-150deg) scale(0.95); }
+  38%, 100%{ opacity: 0; transform: translate(98px, 108px) rotate(-190deg) scale(0.45); }
+}
+
+@keyframes kdcVegDrop3 {
+  0%, 24%  { opacity: 0; transform: translate(62px, 24px) rotate(-25deg) scale(0.85); }
+  31%      { opacity: 1; transform: translate(72px, 18px) rotate(15deg) scale(1); }
+  43%      { opacity: 1; transform: translate(86px, 98px) rotate(130deg) scale(0.92); }
+  49%, 100%{ opacity: 0; transform: translate(88px, 108px) rotate(170deg) scale(0.4); }
+}
+
+@keyframes kdcVegDrop4 {
+  0%, 34%  { opacity: 0; transform: translate(132px, 30px) rotate(25deg) scale(0.85); }
+  41%      { opacity: 1; transform: translate(118px, 22px) rotate(-10deg) scale(1); }
+  53%      { opacity: 1; transform: translate(96px, 98px) rotate(-110deg) scale(0.92); }
+  59%, 100%{ opacity: 0; transform: translate(93px, 108px) rotate(-145deg) scale(0.4); }
+}
+
+@keyframes kdcVegDrop5 {
+  0%, 44%  { opacity: 0; transform: translate(42px, 38px) rotate(-18deg) scale(0.85); }
+  51%      { opacity: 1; transform: translate(58px, 28px) rotate(22deg) scale(1); }
+  63%      { opacity: 1; transform: translate(82px, 98px) rotate(160deg) scale(0.92); }
+  69%, 100%{ opacity: 0; transform: translate(86px, 108px) rotate(200deg) scale(0.4); }
+}
+
+@keyframes kdcVegDrop6 {
+  0%, 66%  { opacity: 0; transform: translate(106px, 26px) rotate(-15deg) scale(0.9); }
+  74%      { opacity: 1; transform: translate(96px, 46px) rotate(18deg) scale(1); }
+  84%      { opacity: 1; transform: translate(90px, 97px) rotate(-6deg) scale(0.95); }
+  92%, 100%{ opacity: 0; transform: translate(90px, 102px) rotate(0deg) scale(0.6); }
+}
+
+@keyframes kdcCookSplash {
+  0%, 20%, 34%, 44%, 56%, 68%, 100% { opacity: 0; transform: translateY(6px) scale(0.7); }
+  25%, 39%, 50%, 61% { opacity: 0.95; transform: translateY(-6px) scale(1.05); }
+}
+
+@keyframes kdcCookLadle {
+  0%, 100% { transform: rotate(-16deg) translateX(0); }
+  30%      { transform: rotate(8deg) translateX(2px); }
+  60%      { transform: rotate(-6deg) translateX(-1px); }
+  82%      { transform: rotate(10deg) translateX(1px); }
+}
+
+@keyframes kdcCookFlame {
+  0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.92; }
+  33%      { transform: scaleY(1.12) scaleX(0.95); opacity: 1; }
+  66%      { transform: scaleY(0.92) scaleX(1.04); opacity: 0.86; }
+}
+
+@keyframes kdcCookSteam {
+  0%   { opacity: 0; transform: translateY(6px) scaleY(0.85); }
+  35%  { opacity: 0.85; }
+  100% { opacity: 0; transform: translateY(-14px) scaleY(1.1); }
+}
+
+@keyframes kdcCookBubble {
+  0%, 100% { opacity: 0.35; transform: scale(0.65); }
+  50%      { opacity: 0.95; transform: scale(1.22); }
+}
+
+@keyframes kdcCookPotBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  24%, 35%, 46%, 56%, 66% { transform: translateY(1.8px) scale(1.015, 0.985); }
+}
+
+@keyframes kdcDishGlow {
+  0%, 60%  { opacity: 0.12; transform: scale(0.92); }
+  82%      { opacity: 0.85; transform: scale(1.06); }
+  100%     { opacity: 0.18; transform: scale(0.95); }
+}
+
+@keyframes kdcCookGarnish {
+  0%, 72%  { opacity: 0; transform: scale(0.6); }
+  84%, 95% { opacity: 1; transform: scale(1); }
+  100%     { opacity: 0; transform: scale(0.8); }
+}
+
+@keyframes kdcCookSparkle {
+  0%, 70%, 100% { opacity: 0; transform: scale(0.5); }
+  82%           { opacity: 1; transform: scale(1.15); }
+}
+
+.kdc-veg-drop-1 { animation: kdcVegDrop1 4.2s ease-in-out infinite; }
+.kdc-veg-drop-2 { animation: kdcVegDrop2 4.2s ease-in-out infinite; }
+.kdc-veg-drop-3 { animation: kdcVegDrop3 4.2s ease-in-out infinite; }
+.kdc-veg-drop-4 { animation: kdcVegDrop4 4.2s ease-in-out infinite; }
+.kdc-veg-drop-5 { animation: kdcVegDrop5 4.2s ease-in-out infinite; }
+.kdc-veg-drop-6 { animation: kdcVegDrop6 4.2s ease-in-out infinite; }
+.kdc-cook-splash { animation: kdcCookSplash 4.2s ease-out infinite; transform-origin: 90px 92px; }
+.kdc-cook-ladle { animation: kdcCookLadle 4.2s ease-in-out infinite; }
+.kdc-cook-flame { animation: kdcCookFlame 0.65s ease-in-out infinite; }
+.kdc-cook-steam-1 { animation: kdcCookSteam 2.4s ease-out infinite; }
+.kdc-cook-steam-2 { animation: kdcCookSteam 2.6s ease-out 0.6s infinite; }
+.kdc-cook-steam-3 { animation: kdcCookSteam 2.3s ease-out 1.2s infinite; }
+.kdc-cook-bubble-1 { animation: kdcCookBubble 1.3s ease-in-out infinite; transform-origin: 76px 101px; }
+.kdc-cook-bubble-2 { animation: kdcCookBubble 1.5s ease-in-out 0.35s infinite; transform-origin: 94px 103px; }
+.kdc-cook-bubble-3 { animation: kdcCookBubble 1.2s ease-in-out 0.7s infinite; transform-origin: 106px 100px; }
+.kdc-cook-pot-body { animation: kdcCookPotBounce 4.2s ease-in-out infinite; }
+.kdc-cook-dish-glow { animation: kdcDishGlow 4.2s ease-in-out infinite; transform-origin: 90px 94px; }
+.kdc-cook-garnish { animation: kdcCookGarnish 4.2s ease-out infinite; transform-origin: 90px 99px; }
+.kdc-cook-sparkle-1 { animation: kdcCookSparkle 4.2s ease-in-out infinite; transform-origin: 58px 70px; }
+.kdc-cook-sparkle-2 { animation: kdcCookSparkle 4.2s ease-in-out 0.25s infinite; transform-origin: 127.6px 61.6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-live-quote,
+  .animate-hero-fade-1,
+  .animate-hero-fade-2,
+  .animate-hero-fade-3,
+  .animate-hero-fade-4,
+  .animate-hero-fade-5,
+  .animate-hero-card,
+  .animate-ken-burns,
+  .animate-orb-drift,
+  .animate-plane-glide,
+  .animate-halo-breath,
+  .btn-gold-shimmer::after,
+  .animate-carousel-progress,
+  .logo-rays-burst,
+  .kdc-veg-drop-1,
+  .kdc-veg-drop-2,
+  .kdc-veg-drop-3,
+  .kdc-veg-drop-4,
+  .kdc-veg-drop-5,
+  .kdc-veg-drop-6,
+  .kdc-cook-splash,
+  .kdc-cook-ladle,
+  .kdc-cook-flame,
+  .kdc-cook-steam-1,
+  .kdc-cook-steam-2,
+  .kdc-cook-steam-3,
+  .kdc-cook-bubble-1,
+  .kdc-cook-bubble-2,
+  .kdc-cook-bubble-3,
+  .kdc-cook-pot-body,
+  .kdc-cook-dish-glow,
+  .kdc-cook-garnish,
+  .kdc-cook-sparkle-1,
+  .kdc-cook-sparkle-2 {
+    animation: none !important;
+  }
+}
+

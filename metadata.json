@@ -1,0 +1,8 @@
+{
+  "name": "https://kanakadurgacaterers.netlify.app/",
+  "description": "Authentic Guntur catering by Master Chef Mr. Parvateesam Viswanadhuni. Grand celebrations, authentic heritage recipes, pure ghee, and worldwide parcel exports.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
